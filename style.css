@@ -1,0 +1,156 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  background: #000;
+}
+
+/* Background Image */
+.bg-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.bg-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+/* Animated overlay gradient */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, rgba(6,78,59,0.4), rgba(16,114,82,0.4), rgba(6,78,59,0.4));
+  background-size: 200% 200%;
+  animation: gradientMove 20s linear infinite;
+  backdrop-filter: blur(5px);
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Water drops */
+.drop {
+  position: absolute;
+  top: -50px;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.2));
+  border-radius: 50%;
+  box-shadow: inset -1px -1px 3px rgba(255,255,255,0.7),
+              inset 1px 1px 3px rgba(0,0,0,0.1),
+              0 2px 4px rgba(0,0,0,0.1);
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+@keyframes fall {
+  0% { transform: translate(0,0) scaleY(1); opacity:1; }
+  50% { transform: translateX(5px) translateY(50vh) scaleY(1.2); opacity:0.7; }
+  100% { transform: translateX(-5px) translateY(110vh) scaleY(0.8); opacity:0; }
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255,255,255,0.12);
+  border-radius: 3rem;
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+.glass-card:hover {
+  transform: scale(1.03) translateY(-5px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+}
+
+/* XFUSED Logo Hover + Shine */
+.logo-container {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+.logo-container img {
+  transition: transform 0.5s ease, filter 0.5s ease;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+}
+.logo-container:hover {
+  transform: scale(1.1) rotate(-1deg);
+  filter: drop-shadow(0 0 25px rgba(255,255,255,0.8));
+}
+.logo-container::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  animation: shine 2s infinite;
+}
+@keyframes shine {
+  0% { left: -75%; }
+  100% { left: 125%; }
+}
+
+/* CTA Button Micro-interaction */
+button {
+  transition: all 0.4s ease;
+}
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(16,214,166,0.6);
+}
+
+/* Floating leaves/petals */
+.leaf {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: url('https://i.ibb.co/0D9KbV3/leaf.png') no-repeat center/contain;
+  animation: floatLeaf linear infinite;
+  opacity: 0.7;
+}
+@keyframes floatLeaf {
+  0% { transform: translateY(-50px) rotate(0deg); }
+  50% { transform: translateY(60vh) rotate(180deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Social media icons */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 1.5rem;
+}
+.social-icons a {
+  color: white;
+  font-size: 1.4rem;
+  transition: transform 0.3s, color 0.3s;
+}
+.social-icons a:hover {
+  transform: scale(1.2);
+  color: #10D6A6;
+}
+
+/* Responsive */
+@media (max-width: 768px){
+  .glass-card{ max-width:90%; padding:4rem 2rem; }
+  .logo-container img{ width:32%; }
+  .drop, .leaf{ width:8px; height:8px; }
+}
+@media (max-width:480px){
+  .logo-container img{ width:28%; }
+  .drop, .leaf{ width:6px; height:6px; }
+  .social-icons { gap: 12px; }
+}

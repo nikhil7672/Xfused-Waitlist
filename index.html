@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xfused Waitlist Modern UI</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" 
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" 
+        integrity="sha512-mO4vlPmvx2mHhT6rI/66cUoMvvSENeClq/smd66W0r88ZaxH0kUncIhfSjX3J+0NzP0hvkmZ4bM+zYlVHyGc3g==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="relative flex items-center justify-center min-h-screen overflow-hidden">
+
+  <!-- Background -->
+  <div class="bg-wrapper">
+    <img src="9dcd70d96bf1cd277fe89cf02f5d59fdfa2d4ddc.jpg" alt="Background">
+  </div>
+  <div class="overlay"></div>
+
+  <!-- Water Drops (generated from JS if needed) -->
+  <div id="drops"></div>
+
+  <!-- Floating leaves -->
+  <div class="leaf" style="left:10%; animation-duration:12s;"></div>
+  <div class="leaf" style="left:30%; animation-duration:15s;"></div>
+  <div class="leaf" style="left:60%; animation-duration:10s;"></div>
+  <div class="leaf" style="left:80%; animation-duration:14s;"></div>
+
+  <!-- Glass Card -->
+  <div class="glass-card relative z-10 max-w-md w-full rounded-3xl shadow-xl p-8 text-center">
+
+    <!-- XFUSED Logo -->
+    <div class="logo-container flex justify-center mb-6">
+      <img src="./fd4065ba18ada3a9f1ec77bb8351eb05d7b72b7a.png" alt="Xfused Logo" class="w-40">
+    </div>
+
+    <!-- Headline -->
+    <p class="text-white text-lg mb-6 font-medium">
+      Eco-friendly skincare, powered by nature.<br>
+      Be the first to experience the future of beauty 🌱✨
+    </p>
+
+    <!-- Waitlist Form -->
+    <form class="flex flex-col gap-4" id="waitlistForm">
+      <input type="text" placeholder="Your Name" 
+        class="p-3 rounded-xl bg-white/30 text-white placeholder-white/80 border border-white/50 focus:ring-2 focus:ring-green-300 outline-none transition" required>
+      <input type="email" placeholder="Your Email" 
+        class="p-3 rounded-xl bg-white/30 text-white placeholder-white/80 border border-white/50 focus:ring-2 focus:ring-green-300 outline-none transition" required>
+      <button type="submit" 
+        class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 rounded-xl transition transform hover:scale-105">
+        Join Waitlist
+      </button>
+    </form>
+
+    <!-- Social Media Icons -->
+    <div class="social-icons">
+      <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
